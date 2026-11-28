@@ -2,6 +2,8 @@
 
 Syntax highlighting for jBC programs (`.b`) and T24 `TESTCASE` sources (`.tut`). The extension uses the active VS Code theme and works without the compiler. It also supports line-comment toggling and bracket matching.
 
+[jBC documentation](https://jbc-lang.org/) · [GitHub organization](https://github.com/jbc-org) · [Online jBC playground](https://online.jbc-lang.org/)
+
 Open this folder in VS Code and press **F5** to launch the Extension Development Host. Open a `.b` or `.tut` file there and run **Developer: Inspect Editor Tokens and Scopes** to inspect the grammar.
 
 Use **Change Language Mode** to select **jBC** for an extensionless source. To remember the choice for include files or override `.b` in a mixed-language project, set `files.associations` in that workspace. For example, `"I_*": "jbc"` associates files matching that include naming convention.

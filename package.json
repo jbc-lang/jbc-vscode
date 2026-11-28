@@ -16,6 +16,10 @@
   "categories": [
     "Programming Languages"
   ],
+  "keywords": [
+    "jBASE",
+    "Temenos"
+  ],
   "scripts": {
     "generate": "node scripts/generate-grammar.mjs",
     "test": "node --test"
