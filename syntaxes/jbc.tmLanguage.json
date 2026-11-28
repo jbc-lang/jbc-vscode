@@ -1,0 +1,190 @@
+{
+  "name": "jBC",
+  "scopeName": "source.jbc",
+  "patterns": [
+    {
+      "include": "#directives"
+    },
+    {
+      "include": "#labels"
+    },
+    {
+      "include": "#statementComments"
+    },
+    {
+      "include": "#code"
+    }
+  ],
+  "repository": {
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.jbc",
+          "match": "^[ \\t]*[#$][ \\t]*(?i:IFDEF|IFNDEF|ELSE|ENDIF|END|DEFINE|INCLUDE|INSERT|PACKAGE|USING)(?![A-Za-z0-9._$`%])"
+        },
+        {
+          "name": "keyword.control.directive.jbc",
+          "match": "^[ \\t]*(?<![A-Za-z0-9._$`%])(?:EQUATE|INCLUDE|INSERT)(?![A-Za-z0-9._$`%])(?=[ \\t]+[^ \\t])(?![ \\t]*(?:[+:*/-][ \\t]*=|=(?![<>])|\\+\\+|--))"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "match": "(?:^|(;))[ \\t]*((?!(?:CRT|DISPLAY|PRINT):)[A-Za-z][A-Za-z0-9._$`%]*|[0-9]+)(:)(?!=)(?:[ \\t]*((?:\\*|!|REM(?=[ \\t]|$)).*))?",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.statement.jbc"
+            },
+            "2": {
+              "name": "entity.name.label.jbc"
+            },
+            "3": {
+              "name": "punctuation.separator.label.jbc"
+            },
+            "4": {
+              "name": "comment.line.jbc"
+            }
+          }
+        },
+        {
+          "match": "^[ \\t]*([0-9]+|\\.)(?=[ \\t]|[;*!]|$)(?:[ \\t]*((?:\\*|!|REM(?=[ \\t]|$)).*))?",
+          "captures": {
+            "1": {
+              "name": "entity.name.label.jbc"
+            },
+            "2": {
+              "name": "comment.line.jbc"
+            }
+          }
+        }
+      ]
+    },
+    "statementComments": {
+      "patterns": [
+        {
+          "match": "(?:^|(;))[ \\t]*((?:\\*|!|REM(?=[ \\t]|$)).*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.statement.jbc"
+            },
+            "2": {
+              "name": "comment.line.jbc"
+            }
+          }
+        }
+      ]
+    },
+    "code": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.jbc",
+          "match": "//.*"
+        },
+        {
+          "match": "(,)[ \\t]*(;.*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.jbc"
+            },
+            "2": {
+              "name": "comment.line.jbc"
+            }
+          }
+        },
+        {
+          "name": "string.quoted.double.jbc",
+          "begin": "\"",
+          "end": "\"|$"
+        },
+        {
+          "name": "string.quoted.single.jbc",
+          "begin": "'",
+          "end": "'|$"
+        },
+        {
+          "name": "string.quoted.other.jbc",
+          "begin": "\\\\(?=[^\\\\\\r\\n]*\\\\)",
+          "end": "\\\\|$"
+        },
+        {
+          "name": "meta.group.jbc",
+          "begin": "\\(",
+          "end": "\\)|$",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.group.begin.jbc"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.group.end.jbc"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#code"
+            }
+          ]
+        },
+        {
+          "match": "((?<![A-Za-z0-9._$`%])(?:PROGRAM|SUB|SUBROUTINE|TESTCASE)(?![A-Za-z0-9._$`%]))[ \\t]+([A-Za-z][A-Za-z0-9._$`%]*)(?![A-Za-z0-9._$`%])",
+          "name": "meta.routine.declaration.jbc",
+          "captures": {
+            "1": {
+              "name": "keyword.control.jbc"
+            },
+            "2": {
+              "name": "entity.name.function.jbc"
+            }
+          }
+        },
+        {
+          "match": "((?<![A-Za-z0-9._$`%])(?:CALL)(?![A-Za-z0-9._$`%]))[ \\t]+(@)([A-Za-z][A-Za-z0-9._$`%]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.jbc"
+            },
+            "2": {
+              "name": "keyword.operator.jbc"
+            },
+            "3": {
+              "name": "variable.other.readwrite.jbc"
+            }
+          }
+        },
+        {
+          "name": "variable.language.jbc",
+          "match": "@[A-Za-z][A-Za-z0-9._$`%]*"
+        },
+        {
+          "name": "support.function.builtin.jbc",
+          "match": "(?<![A-Za-z0-9._$`%])(?:ABS|ABSS|ACOS|ADDS|ALPHA|ANDS|ASCII|ASIN|ASSIGNED|ATAN|BITAND|BITCHANGE|BITCHECK|BITLOAD|BITNOT|BITOR|BITRESET|BITSET|BITXOR|BYTELEN|CALLC|CALLONEXIT|CATS|CHANGE|CHANGETIMESTAMP|CHAR|CHARS|CHDIR|CHECKSUM|COL1|COL2|COMPARE|CONSUME_METRICS_LICENSE|CONTROLCHAR|CONVERT|COS|COUNT|COUNTS|CRC|DATE|DCOUNT|DECRYPT|DELENV|DELETE|DIR|DIV|DIVS|DOWNCASE|DQUOTE|DROUND|DTX|DYNTOXML|EBCDIC|ENCRYPT|EQS|EREPLACE|ERRTEXT|EXP|EXTRACT|FADD|FCMP|FDIV|FFIX|FFLT|FIELD|FIELDS|FILEINFO|FMT|FMTS|FMUL|FOLD|FSUB|GES|GETCWD|GETENV|GETUSERGROUP|GETUSERNAME|GROUP|GTS|ICONV|ICONVS|IFS|IN|INDEX|INDICES|INMAT|INSERT|INT|IOCTL|ISALNUM|ISALPHA|ISCNTRL|ISDIGIT|ISGRAPH|ISLOWER|ISPRINT|ISPUNCT|ISSPACE|ISUPPER|ISXDIGIT|ITYPE|JBASECOREDUMP|JQLCOMPILE|JQLEXECUTE|JQLFETCH|JQLGETPROPERTY|JQLPUTPROPERTY|KEYIN|LATIN1|LEFT|LEN|LENDP|LENS|LENSDP|LES|LN|LOCALDATE|LOCALTIME|LOWCASE|LOWER|LTS|MAKETIMESTAMP|MATCHFIELD|MAXIMUM|MINIMUM|MOD|MODS|MULS|NEG|NEGS|NES|NOT|NOTS|NUM|NUMS|OCONV|OCONVS|ORS|PERROR|PUTENV|PWR|QUOTE|RAISE|RECORDLOCKED|REGEXP|REM|REMOVE|REPLACE|REUSE|RIGHT|RND|SADD|SCMP|SDIV|SELECTINFO|SENTENCE|SEQ|SEQS|SIN|SMUL|SORT|SOUNDEX|SPACE|SPACES|SPLICE|SPOOLER|SQRT|SQUOTE|SSUB|STATUS|STR|STRS|SUBS|SUBSTRINGS|SUM|SUMMATION|SWAP|SYSTEM|TA|TAN|TIME|TIMEDATE|TIMEDIFF|TIMESTAMP|TRANS|TRANSQUERY|TRANSSYNC|TRIM|TRIMB|TRIMBS|TRIMF|TRIMFS|TRIMS|UNASSIGNED|UNIQUEKEY|UPCASE|UTF8|VALIDATE_METRICS_LICENSE|VALIDATE_PRODUCT_LICENSE|XLATE|XML\\.ADD\\.NODE|XML\\.ADD\\.TEXT|XML\\.GET\\.TAG\\.VALUE|XML\\.VALIDATE|XMLTODYN|XMLTOXML|XTD)(?![A-Za-z0-9._$`%])(?=[ \\t]*\\()"
+        },
+        {
+          "name": "keyword.control.jbc",
+          "match": "(?<![A-Za-z0-9._$`%])(?:ABORT|ALL|AND|APPEND|APPENDING|ARG\\.|ASSIGN|AT|ATKEY|BEFORE|BEGIN|BITLOAD|BLOB|BREAK|BY|CALL|CALLC|CALLJ|CALLdotNET|CAPTURING|CASE|CAT|CHAIN|CHANGE|CHAR|CLEAR|CLEARCOMMON|CLEARDATA|CLEARFILE|CLEARINPUT|CLEARSELECT|CLOSE|CLOSESEQ|COLLECTDATA|COM|COMMON|COMPARE|CONSUME_METRICS_LICENSE|CONTINUE|CONTROLCHAR|CONVERT|CRC|CREATE|CRT|DATA|DEBUG|DECLARE|DEFB|DEFC|DEFCE|DEFCPP|DEFFUN|DEL|DELETE|DELETELIST|DELETESEQ|DELETEU|DIM|DIMENSION|DISPLAY|DO|DROUND|DYNTOXML|ECHO|ELSE|END|ENTER|EQ|EREPLACE|ERROR|ERRTEXT|EXEC|EXECUTE|EXISTING|EXIT|EXTRACT|FFIX|FIELD|FIELDS|FILELOCK|FILEUNLOCK|FIND|FINDSTR|FLOAT|FLUSH|FMT|FMTS|FOOTING|FOR|FORMLIST|FROM|FUNCTION|GARBAGECOLLECT|GE|GET|GETCWD|GETENV|GETLIST|GETX|GO|GOSUB|GOTO|GROUP|GROUPSTORE|GT|HEADING|HEADINGE|HEADINGN|HUSH|IF|IN|INDICES|INMAT|INPUT|INPUTCLEAR|INPUTERR|INPUTNULL|INPUTTRAP|INS|INSERT|INT|JQLCOMPILE|JQLEXECUTE|JQLFETCH|JQLGETPROPERTY|JQLPUTPROPERTY|KEY|KEYIN|LE|LIT|LITERALLY|LOCATE|LOCK|LOCKED|LOOP|LT|MAT|MATBUILD|MATCH|MATCHES|MATPARSE|MATREAD|MATREADL|MATREADU|MATVAR|MATWRITE|MATWRITEU|MDPERFORM|MSG\\.|MSLEEP|MTU|NE|NEXT|NOBUF|NULL|OBJEXCALLBACK|OFF|ON|OPEN|OPENDEV|OPENINDEX|OPENPATH|OPENSEQ|OPENSER|OR|OSBREAD|OSBWRITE|OSCLOSE|OSDELETE|OSOPEN|OSREAD|OSWRITE|OUT|PAGE|PASSDATA|PASSLIST|PAUSE|PCPERFORM|PERFORM|PERROR|PRECISION|PRINT|PRINTER|PRINTERR|PROCREAD|PROCWRITE|PROGRAM|PROMPT|RANDOMIZE|READ|READBLK|READL|READLIST|READNEXT|READONLY|READPREV|READSELECT|READSEQ|READT|READTX|READU|READV|READVL|READVU|READX|READXL|READXML|READXMLU|READXU|RECORDLOCKL|RECORDLOCKU|RELEASE|REMOVE|REPEAT|REPLACE|RESET|RETURN|RETURNING|REWIND|RQM|RTNDATA|RTNLIST|SADD|SDIV|SECTION|SEEK|SELECT|SELECTE|SELECTINDEX|SELECTINFO|SELECTN|SELECTV|SEND|SENDX|SENTENCE|SETTING|SLEEP|SMALLINT|SMUL|SPOOLER|SQL|SSELECT|SSELECTN|SSELECTV|SSUB|STATUS|STEP|STOP|STRING|SUB|SUBR|SUBROUTINE|SWAP|SYNC|SYSTEM|TA|TABLE|TESTCASE|THEN|TIMEOUT|TO|TRANS|TRANSABORT|TRANSEND|TRANSTART|TRIM|TTYCTL|TTYGET|TTYSET|UDTEXECUTE|UNFILTERED|UNIT|UNLOCK|UNTIL|USING|VALIDATE_METRICS_LICENSE|VALIDATE_PRODUCT_LICENSE|VAR|VARCHAR|WAITING|WAKE|WEOF|WEOFSEQ|WHILE|WITH|WRITE|WRITEBLK|WRITELIST|WRITEP|WRITEPU|WRITESEQ|WRITESEQF|WRITET|WRITETX|WRITEU|WRITEV|WRITEVU|WRITEX|WRITEXML|WRITEXMLU|WRITEXU|XLATE|XML\\.ADD\\.NODE|XML\\.ADD\\.TEXT|XML\\.GET\\.TAG\\.VALUE|XML\\.VALIDATE|XMLTODYN|XMLTOXML)(?![A-Za-z0-9._$`%])(?![ \\t]*(?:[+:*/-][ \\t]*=|=(?![<>])|\\+\\+|--))"
+        },
+        {
+          "name": "constant.numeric.jbc",
+          "match": "(?<![A-Za-z0-9._$`%])(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)"
+        },
+        {
+          "match": "[A-Za-z][A-Za-z0-9._$`%]*"
+        },
+        {
+          "name": "punctuation.separator.continuation.jbc",
+          "match": "(?:\\\\|\\.\\.\\.)(?=[ \\t]*(?:;.*)?$)"
+        },
+        {
+          "name": "keyword.operator.jbc",
+          "match": "[+:*/-][ \\t]*=|<=|=<|>=|=>|<>|><|#[<>]|\\*\\*|\\+\\+|--|[+\\-*/^=<>#!&:@]"
+        },
+        {
+          "name": "punctuation.separator.jbc",
+          "match": "[,;]"
+        }
+      ]
+    }
+  }
+}

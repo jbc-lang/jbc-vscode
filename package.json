@@ -1,0 +1,50 @@
+{
+  "name": "jbc-vscode",
+  "displayName": "jBC",
+  "description": "Syntax highlighting for jBC and T24 TESTCASE sources.",
+  "version": "0.1.1",
+  "private": true,
+  "publisher": "alexander-demin",
+  "icon": "images/jbc-logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jbc-lang/jbc-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate-grammar.mjs",
+    "test": "node --test"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "jbc",
+        "aliases": [
+          "jBC",
+          "jbc"
+        ],
+        "extensions": [
+          ".b",
+          ".tut"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "jbc",
+        "scopeName": "source.jbc",
+        "path": "./syntaxes/jbc.tmLanguage.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.3.0"
+  }
+}
