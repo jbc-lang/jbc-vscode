@@ -15,8 +15,6 @@ npm test
 
 The tests load the grammar using TextMate and Oniguruma and assert scopes for comments, strings, labels, built-in calls, and incomplete lines.
 
-The generator reads the keyword table and function catalogue at a pinned revision of the sibling `../jbc-language` Git repository. Its hand-written rules follow the reference scanner notes and the `jbcc` lexer. Run `npm run generate` after changing the rules or updating the pinned revision, and check in the generated file under `syntaxes/`. Run `npm run generate -- --check` to verify it is current.
-
 Highlighting uses lexical context. Ambiguous spellings, such as a variable named `PRINT` in an expression, can still receive a keyword scope. The grammar uses the reference keyword spellings and recognizes preprocessor directives case-insensitively.
 
 ## Release
