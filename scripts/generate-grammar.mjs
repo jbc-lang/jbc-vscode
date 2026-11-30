@@ -118,10 +118,9 @@ const grammar = {
         },
         { name: "variable.language.jbc", match: "@" + identifier },
         { name: "support.function.builtin.jbc", match: words(functions) + "(?=[ \\t]*\\()" },
-        {
-          name: "keyword.control.jbc",
-          match: words(keywords) + "(?!" + assignment + ")",
-        },
+        // jbccom's lexer returns a keyword for every reserved word, whatever
+        // follows, so a reserved word is never a name (TAFC, jbcc 0.12).
+        { name: "keyword.control.jbc", match: words(keywords) },
         {
           name: "constant.numeric.jbc",
           match: wordStart + String.raw`(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)`,

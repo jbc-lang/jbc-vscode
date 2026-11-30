@@ -76,6 +76,10 @@ test("labels and declarations coexist with assignments and output", () => {
     [":=", "keyword.operator.jbc"],
     ["42", "constant.numeric.jbc"],
   ]);
+  checkLine("PROGRAM = 1", [
+    ["PROGRAM", "keyword.control.jbc"],
+    ["=", "keyword.operator.jbc"],
+  ]);
   checkLine("TESTCASE SAMPLE.READ", [
     ["TESTCASE", "keyword.control.jbc"],
     ["SAMPLE.READ", "entity.name.function.jbc"],

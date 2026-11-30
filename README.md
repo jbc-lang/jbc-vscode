@@ -17,7 +17,7 @@ npm test
 
 The tests load the grammar using TextMate and Oniguruma and assert scopes for comments, strings, labels, built-in calls, and incomplete lines.
 
-Highlighting uses lexical context. Ambiguous spellings, such as a variable named `PRINT` in an expression, can still receive a keyword scope. The grammar uses the reference keyword spellings and recognizes preprocessor directives case-insensitively.
+Highlighting uses lexical context. A reserved word, such as `PRINT`, `KEY` or `DATE`, always receives a keyword scope: TAFC's compiler, and jbcc from 0.12, never take one as a name. A built-in function is coloured where it is called. The grammar uses the reference keyword spellings and recognizes preprocessor directives case-insensitively.
 
 ## Release
 
