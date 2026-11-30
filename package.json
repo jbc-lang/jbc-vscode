@@ -2,7 +2,7 @@
   "name": "jbc-vscode",
   "displayName": "jBC",
   "description": "Syntax highlighting for jBC and T24 TESTCASE sources.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "publisher": "alexander-demin",
   "icon": "images/jbc-logo.png",
